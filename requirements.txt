@@ -1,0 +1,17 @@
+aiogram==3.13.1
+
+asyncpg
+
+sqlalchemy
+
+redis
+
+aiohttp
+
+beautifulsoup4
+
+python-dotenv
+
+apscheduler
+
+pydantic-settings
