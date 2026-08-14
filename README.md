@@ -20,7 +20,7 @@ Telegram-бот, который находит букмекерские вилк
 ### Шаг 1. Клонирование репозитория
 
 ```bash
-git clone https://github.com/your-username/bet_arbitrage_bot.git
+git clone https://github.com/v1lge/bet_arbitrage_bot.git
 cd bet_arbitrage_bot
 ```
 
@@ -51,10 +51,28 @@ pip install -r requirements.txt
 ```env
 BOT_TOKEN=ваш_токен_от_BotFather
 ODDS_API_KEY=ваш_ключ_The_Odds_API
+PROXY_URL=ваш_прокси
 ```
 
 - **BOT_TOKEN** — токен Telegram-бота, получите у [@BotFather](https://t.me/BotFather)
 - **ODDS_API_KEY** — API-ключ, получите бесплатно на [the-odds-api.com](https://the-odds-api.com)
+- **PROXY_URL** — прокси для доступа к api.telegram.org (обязателен в РФ, т.к. Telegram заблокирован)
+
+### Настройка прокси
+
+В России `api.telegram.org` заблокирован, поэтому для работы бота нужен прокси.
+
+**HTTP-прокси:**
+```env
+PROXY_URL=http://user:password@host:port
+```
+
+**SOCKS5-прокси:**
+```env
+PROXY_URL=socks5://user:password@host:port
+```
+
+Если прокси не требуется (например, вы за границей), оставьте `PROXY_URL` пустым.
 
 ### Шаг 5. Запуск
 

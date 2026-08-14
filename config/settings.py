@@ -6,6 +6,11 @@ class Settings(BaseSettings):
 
     BOT_TOKEN: str = ""
     ODDS_API_KEY: str = ""
+    # Прокси для доступа к api.telegram.org (обязателен в РФ)
+    # Примеры:
+    #   HTTP:  http://user:pass@host:port
+    #   SOCKS5: socks5://user:pass@host:port
+    PROXY_URL: str = ""
     # Российские букмекерские конторы, поддерживаемые The Odds API
     BOOKMAKERS: list[str] = ["fonbet", "winline", "betboom", "pari", "olimpbet"]
     # Минимальная маржа для вилки (в %)

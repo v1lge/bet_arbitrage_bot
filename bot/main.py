@@ -2,6 +2,7 @@ import asyncio
 import logging
 
 from aiogram import Bot, Dispatcher
+from aiogram.client.session.aiohttp import AiohttpSession
 
 from bot.handlers import router
 from config.settings import settings
@@ -14,7 +15,14 @@ async def main() -> None:
     if not settings.BOT_TOKEN:
         raise RuntimeError("Не задан BOT_TOKEN в файле .env")
 
-    bot = Bot(token=settings.BOT_TOKEN)
+    # Если задан прокси — используем его для доступа к api.telegram.org
+    if settings.PROXY_URL:
+        logging.info(f"Используем прокси: {settings.PROXY_URL}")
+        session = AiohttpSession(proxy=settings.PROXY_URL)
+        bot = Bot(token=settings.BOT_TOKEN, session=session)
+    else:
+        bot = Bot(token=settings.BOT_TOKEN)
+
     dp = Dispatcher()
     dp.include_router(router)
 
