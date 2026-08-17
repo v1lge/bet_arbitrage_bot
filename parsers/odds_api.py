@@ -23,6 +23,11 @@ class OddsApiParser(BaseParser):
     # h2h — победа в матче (1X2), однозначный исход
     SUPPORTED_MARKETS = ["h2h"]
 
+    # Регион для получения коэффициентов.
+    # "ru" не поддерживается The Odds API для большинства видов спорта,
+    # поэтому используем "eu" (Европа), который включает российские БК.
+    REGION = "eu"
+
     def __init__(self) -> None:
         self.api_key = settings.ODDS_API_KEY
         self.bookmakers = settings.BOOKMAKERS
@@ -43,6 +48,10 @@ class OddsApiParser(BaseParser):
                 )
             if resp.status == 429:
                 raise RuntimeError("Превышен лимит запросов The Odds API")
+            if resp.status == 422:
+                raise RuntimeError(
+                    f"Регион '{self.REGION}' не поддерживается для этого вида спорта"
+                )
             resp.raise_for_status()
             return await resp.json()
 
@@ -54,7 +63,7 @@ class OddsApiParser(BaseParser):
         self,
         session: aiohttp.ClientSession,
         sport_key: str,
-        regions: str = "ru",
+        regions: str | None = None,
         markets: str = "h2h",
     ) -> list[dict]:
         """Получить коэффициенты для конкретного вида спорта."""
@@ -62,7 +71,7 @@ class OddsApiParser(BaseParser):
             session,
             f"/sports/{sport_key}/odds/",
             {
-                "regions": regions,
+                "regions": regions or self.REGION,
                 "markets": markets,
                 "oddsFormat": "decimal",
             },

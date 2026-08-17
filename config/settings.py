@@ -4,21 +4,39 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     """Настройки приложения."""
 
-    BOT_TOKEN: str = ""
     ODDS_API_KEY: str = ""
-    # Прокси для доступа к api.telegram.org (обязателен в РФ)
-    # Примеры:
-    #   HTTP:  http://user:pass@host:port
-    #   SOCKS5: socks5://user:pass@host:port
-    PROXY_URL: str = ""
-    # Российские букмекерские конторы, поддерживаемые The Odds API
-    BOOKMAKERS: list[str] = ["fonbet", "winline", "betboom", "pari", "olimpbet"]
-    # Минимальная маржа для вилки (в %)
+    # Букмекерские конторы, поддерживаемые The Odds API в регионе "eu"
+    # (российские БК не поддерживаются API, поэтому используем европейские)
+    BOOKMAKERS: list[str] = [
+        "marathonbet",
+        "onexbet",
+        "pinnacle",
+        "betfair_ex_eu",
+        "williamhill",
+        "betsson",
+        "nordicbet",
+        "coolbet",
+        "unibet_fr",
+        "unibet_se",
+        "unibet_nl",
+        "betclic_fr",
+        "sport888",
+        "tipico_de",
+        "winamax_de",
+        "winamax_fr",
+        "leovegas_se",
+        "codere_it",
+        "everygame",
+        "betonlineag",
+        "mybookieag",
+        "matchbook",
+        "gtbets",
+        "pmu_fr",
+    ]
+    # Минимальная прибыль вилки (в %)
     MIN_PROFIT: float = 0.0
     # Количество вилок в топе
     TOP_N: int = 10
-    # Интервал обновления данных (в минутах)
-    UPDATE_INTERVAL_MIN: int = 5
 
     model_config = SettingsConfigDict(
         env_file=".env",
