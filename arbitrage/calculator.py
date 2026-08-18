@@ -54,6 +54,19 @@ def calculate_arbitrage(events: list[Event]) -> list[ArbitrageOpportunity]:
 
             if inverse_sum <= 1.0:
                 profit = (1.0 - inverse_sum) * 100
+
+                # Расчёт сумм ставок при общем банке 1000
+                # Формула: stake_i = (bank / inverse_sum) / price_i
+                bank = 1000.0
+                stakes = []
+                for _, _, price in best:
+                    stake = (bank / inverse_sum) / price
+                    stakes.append(round(stake, 2))
+
+                # Ссылка на событие (поиск в Google)
+                query = f"{event.home_team} {event.away_team} {event.sport_title}"
+                event_url = f"https://www.google.com/search?q={query.replace(' ', '+')}"
+
                 opportunities.append(
                     ArbitrageOpportunity(
                         event_id=event.id,
@@ -65,6 +78,8 @@ def calculate_arbitrage(events: list[Event]) -> list[ArbitrageOpportunity]:
                         market_name=_market_name(market_key),
                         outcomes=best,
                         profit_percent=round(profit, 2),
+                        stakes=stakes,
+                        event_url=event_url,
                     )
                 )
 

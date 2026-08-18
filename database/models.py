@@ -45,3 +45,7 @@ class ArbitrageOpportunity:
     market_name: str
     outcomes: list[tuple[str, str, float]]  # (bookmaker, outcome_name, price)
     profit_percent: float
+    # Суммы ставок для каждого исхода при общем банке 1000 (в условных единицах)
+    stakes: list[float] = field(default_factory=list)
+    # Ссылка на событие (поиск в Google)
+    event_url: str = ""

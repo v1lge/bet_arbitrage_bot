@@ -43,10 +43,12 @@ def format_arbitrage(opp, index: int) -> str:
         f"📅 {opp.commence_time.strftime('%d.%m.%Y %H:%M')}",
         f"📋 Рынок: {opp.market_name}",
         "",
-        "Ставки:",
+        "Ставки (при банке 1000):",
     ]
-    for bookmaker, name, price in opp.outcomes:
-        lines.append(f"  • {name} @ {price:.2f} ({bookmaker})")
+    for i, (bookmaker, name, price) in enumerate(opp.outcomes):
+        stake = opp.stakes[i] if i < len(opp.stakes) else 0
+        lines.append(f"  • {name} @ {price:.2f} ({bookmaker}) — ставка {stake:.2f}")
+    lines.append(f"\n🔗 Событие: {opp.event_url}")
     return "\n".join(lines)
 
 
