@@ -135,7 +135,7 @@ class OddsApiParser(BaseParser):
             return None
 
     async def get_events(self) -> list[Event]:
-        """Получить все события с коэффициентами от поддерживаемых букмекеров."""
+        """Получить события только по разрешённым видам спорта (футбол, единоборства)."""
         if not self.api_key:
             raise RuntimeError(
                 "Не задан ODDS_API_KEY. Получите бесплатный ключ на https://the-odds-api.com "
@@ -149,6 +149,12 @@ class OddsApiParser(BaseParser):
                 sport_key = sport.get("key", "")
                 if not sport_key:
                     continue
+
+                # Фильтруем: только футбол и единоборства
+                if not any(sport_key.startswith(p) for p in settings.ALLOWED_SPORT_PREFIXES):
+                    continue
+
+                print(f" Обрабатываю вид спорта: {sport_key} ({sport.get('title', '')})")
                 try:
                     raw_events = await self.get_odds(session, sport_key)
                     for raw in raw_events:

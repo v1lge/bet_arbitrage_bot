@@ -96,31 +96,20 @@ bet_arbitrage_bot/
 
 ## Настройка букмекеров
 
-По умолчанию приложение использует следующие букмекерские конторы (поддерживаются The Odds API в регионе "eu"):
+По умолчанию приложение использует российские букмекерские конторы, доступные через The Odds API:
 
-- `marathonbet` — Марафон
 - `onexbet` — 1xBet
-- `pinnacle` — Pinnacle
-- `betfair_ex_eu` — Betfair
-- `williamhill` — William Hill
-- `betsson` — Betsson
-- `nordicbet` — NordicBet
-- `coolbet` — Coolbet
-- `unibet_fr` / `unibet_se` / `unibet_nl` — Unibet
-- `betclic_fr` — Betclic
-- `sport888` — 888sport
-- `tipico_de` — Tipico
-- `winamax_de` / `winamax_fr` — Winamax
-- `leovegas_se` — LeoVegas
-- `codere_it` — Codere
-- `everygame` — Everygame
-- `betonlineag` — BetOnline
-- `mybookieag` — MyBookie
-- `matchbook` — Matchbook
-- `gtbets` — GTbets
-- `pmu_fr` — PMU
+- `marathonbet` — Марафон
+
+> Обратите внимание: Фонбет, Винлайн, БетБум, Пари и Олимпбет **не поддерживаются** The Odds API, поэтому их коэффициенты получить через этот сервис невозможно.
 
 Список можно изменить в `config/settings.py` (переменная `BOOKMAKERS`).
+
+## Виды спорта
+
+Приложение обрабатывает только **футбол** и **единоборства** (ММА, бокс). Остальные виды спорта игнорируются.
+
+Список разрешённых префиксов видов спорта можно изменить в `config/settings.py` (переменная `ALLOWED_SPORT_PREFIXES`).
 
 ## Почему только рынок 1X2?
 
